@@ -9,7 +9,6 @@ Proyek ini memetakan ketersediaan talenta pegawai Balai Kementerian PU untuk men
 | `data/raw/pegawai-terpilih-2026-12-29.xlsx` | Sumber utama informasi pegawai. |
 | `data/raw/KAMUS.xlsx` | Sheet `JF` untuk nomenklatur formasi dan sheet `BALAI` untuk wilayah BPPS. |
 | `references/Proposal_Implementasi_Talent_Supply_Mapping_BPPS.docx` | Rancangan implementasi dan baseline eksplorasi. |
-| `references/Potensi.zip` | Referensi historis data dan metode penugasan. |
 
 ## Batas reproduksi dari clone GitHub
 

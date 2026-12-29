@@ -42,7 +42,6 @@ Repository GitHub memuat laporan, grafik, workbook agregat, dan notebook. Reposi
 - `data/processed/pegawai_mapped.xlsx`
 - `data/processed/pegawai_ranked.xlsx`
 - `references/Proposal_Implementasi_Talent_Supply_Mapping_BPPS.docx`
-- `references/Potensi.zip`
 - `outputs/reports/01_data_understanding_report.md` sampai `05_talent_ranking_report.md`
 
 Notebook memakai jalur relatif dari direktori proyek dan memverifikasi integritas sumber dengan checksum. Jangan mengganti versi file input tanpa membuat snapshot dan validasi yang sesuai.
@@ -68,7 +67,7 @@ File berikut dapat mengandung identitas pribadi dan hanya dibagikan jika penerim
 
 - Dataset sumber dan semua workbook pegawai di `data/`.
 - `outputs/excel/02_Talent_Pool_BPPS_Internal.xlsx`.
-- Proposal dan arsip referensi internal di `references/`.
+- Proposal implementasi di `references/`.
 
 Gunakan workbook Talent Pool internal hanya bila penerima memang memerlukan daftar tingkat pegawai. Untuk rapat pimpinan yang membahas temuan umum, kirim laporan dan rekap agregat.
 
