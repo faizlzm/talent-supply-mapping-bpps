@@ -11,6 +11,20 @@ Proyek ini memetakan ketersediaan talenta pegawai Balai Kementerian PU untuk men
 | `references/Proposal_Implementasi_Talent_Supply_Mapping_BPPS.docx` | Rancangan implementasi dan baseline eksplorasi. |
 | `references/Potensi.zip` | Referensi historis data dan metode penugasan. |
 
+## Batas reproduksi dari clone GitHub
+
+Clone memuat notebook, laporan agregat, visualisasi, dan workbook rekap tanpa identitas. Dataset pegawai dan workbook Talent Pool internal tidak disertakan karena memuat data identitas pegawai. Folder `references/` juga tidak disertakan. Karena itu, clone dapat membuka dan memeriksa hasil agregat yang sudah dipublikasikan, tetapi belum dapat menjalankan alur lengkap Tahap 1–7 dari data sumber.
+
+Untuk mereproduksi EDA dan membangun ulang rekap publik dari data agregat yang sudah tersedia, gunakan environment `bpps-talent` dan jalankan Tahap 6:
+
+```bash
+conda run -n bpps-talent jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=180 notebooks/06_talent_analysis.ipynb
+```
+
+Tahap 6 memerlukan `data/processed/pegawai_ranked.xlsx`, workbook tahap sebelumnya, dan `data/raw/KAMUS.xlsx`. Berkas tersebut hanya tersedia bagi pengguna yang berwenang. Menjalankan Tahap 1–5 memerlukan sumber pegawai `data/raw/pegawai-terpilih-2026-12-29.xlsx`, `data/raw/KAMUS.xlsx`, proposal, referensi historis, dan output antar tahap. Letakkan sumber dengan nama dan struktur tersebut pada clone lokal sebelum menjalankan tahap terkait. Pertahankan NIP sebagai teks dan jangan mengunggah sumber atau workbook internal ke repository publik.
+
+Untuk demonstrasi kepada pimpinan tanpa akses data individual, gunakan workbook rekap dan laporan yang sudah dipublikasikan di bawah. Untuk reproduksi penuh, berikan sumber melalui penyimpanan internal berakses terbatas, lalu jalankan notebook berurutan dalam Conda `bpps-talent`.
+
 ## Menjalankan Tahap 1
 
 Jalankan perintah ini dari direktori utama proyek dengan environment Conda `bpps-talent` yang sudah tersedia.
@@ -68,4 +82,8 @@ conda run -n bpps-talent jupyter nbconvert --to notebook --execute --inplace --E
 ```
 
 [Notebook EDA](notebooks/06_talent_analysis.ipynb) menghasilkan [workbook ringkasan](outputs/excel/talent_analysis_summary.xlsx) dan tiga grafik PNG di `outputs/visualizations/`. Sheet `DATA_VIS_PS1`, `DATA_VIS_PS2`, dan `DATA_VIS_PS3` menyimpan tabel agregat untuk membuat kembali grafik di Excel. Rasio ketersediaan menggunakan jumlah pegawai Balai pada snapshot sumber sesuai cakupan organisasi Tahap 3. [Laporan Tahap 6](outputs/reports/06_eda_report.md) berisi temuan, definisi denominator, dan hasil validasi. Final Reporting dimulai setelah persetujuan Tahap 6.
+
+## Panduan untuk pimpinan
+
+[Panduan demonstrasi dan reproduksi](outputs/reports/Panduan_Demonstrasi_dan_Reproduksi_BPPS.md) mencantumkan file agregat untuk dikirim, cara menjalankan ulang analisis, kebutuhan file internal untuk reproduksi penuh, dan catatan konfirmasi yang masih terbuka.
 # talent-supply-mapping-bpps
